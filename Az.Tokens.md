@@ -1,18 +1,3 @@
-## Objects
-
-<dl>
-<dt><a href="#Az">Az</a> : <code>object</code></dt>
-<dd></dd>
-</dl>
-
-## Typedefs
-
-<dl>
-<dt><a href="#Token">Token</a> : <code>Object</code></dt>
-<dd><p>Токен, соответствующий некоторой подстроке в представленном на вход тексте.</p>
-</dd>
-</dl>
-
 <a name="Az"></a>
 
 ## Az : <code>object</code>
@@ -22,12 +7,12 @@
     * [.Tokens](#Az.Tokens)
         * [new Tokens([text], [config])](#new_Az.Tokens_new)
         * [.append(text, [config])](#Az.Tokens+append)
-        * [.done([filter], [exclude])](#Az.Tokens+done) ⇒ <code>[Array.&lt;Token&gt;](#Token)</code>
+        * [.done([filter], [exclude])](#Az.Tokens+done) ⇒ <code>Array.&lt;Token&gt;</code>
         * [.count([filter], [exclude])](#Az.Tokens+count) ⇒ <code>Number</code>
-        * [.nextToken(moveIndex, [filter], [exclude])](#Az.Tokens+nextToken) ⇒ <code>[Token](#Token)</code> &#124; <code>null</code>
-        * [.punctAhead()](#Az.Tokens+punctAhead) ⇒ <code>[Token](#Token)</code> &#124; <code>False</code>
-        * [.prevToken(moveIndex, [filter], [exclude])](#Az.Tokens+prevToken) ⇒ <code>[Token](#Token)</code> &#124; <code>null</code>
-        * [.punctBehind()](#Az.Tokens+punctBehind) ⇒ <code>[Token](#Token)</code> &#124; <code>False</code>
+        * [.nextToken(moveIndex, [filter], [exclude])](#Az.Tokens+nextToken) ⇒ <code>Token</code> &#124; <code>null</code>
+        * [.punctAhead()](#Az.Tokens+punctAhead) ⇒ <code>Token</code> &#124; <code>False</code>
+        * [.prevToken(moveIndex, [filter], [exclude])](#Az.Tokens+prevToken) ⇒ <code>Token</code> &#124; <code>null</code>
+        * [.punctBehind()](#Az.Tokens+punctBehind) ⇒ <code>Token</code> &#124; <code>False</code>
         * [.hasTokensAhead([filter], [exclude])](#Az.Tokens+hasTokensAhead) ⇒ <code>boolean</code>
         * [.hasTokensBehind([filter], [exclude])](#Az.Tokens+hasTokensBehind) ⇒ <code>boolean</code>
 
@@ -35,17 +20,19 @@
 
 ### Az.Tokens
 **Kind**: static class of <code>[Az](#Az)</code>  
-**Playground**: var Az = require('az');var tokens = Az.Tokens('Текст (от лат. textus — «ткань; сплетение, связь, паутина, сочетание») — зафиксированная на каком-либо материальном носителе человеческая мысль; в общем плане связная и полная последовательность символов.');tokens.done();  
+**Playground**: var Az = require('az');
+var tokens = Az.Tokens('Текст (от лат. textus — «ткань; сплетение, связь, паутина, сочетание») — зафиксированная на каком-либо материальном носителе человеческая мысль; в общем плане связная и полная последовательность символов.');
+tokens.done();  
 
 * [.Tokens](#Az.Tokens)
     * [new Tokens([text], [config])](#new_Az.Tokens_new)
     * [.append(text, [config])](#Az.Tokens+append)
-    * [.done([filter], [exclude])](#Az.Tokens+done) ⇒ <code>[Array.&lt;Token&gt;](#Token)</code>
+    * [.done([filter], [exclude])](#Az.Tokens+done) ⇒ <code>Array.&lt;Token&gt;</code>
     * [.count([filter], [exclude])](#Az.Tokens+count) ⇒ <code>Number</code>
-    * [.nextToken(moveIndex, [filter], [exclude])](#Az.Tokens+nextToken) ⇒ <code>[Token](#Token)</code> &#124; <code>null</code>
-    * [.punctAhead()](#Az.Tokens+punctAhead) ⇒ <code>[Token](#Token)</code> &#124; <code>False</code>
-    * [.prevToken(moveIndex, [filter], [exclude])](#Az.Tokens+prevToken) ⇒ <code>[Token](#Token)</code> &#124; <code>null</code>
-    * [.punctBehind()](#Az.Tokens+punctBehind) ⇒ <code>[Token](#Token)</code> &#124; <code>False</code>
+    * [.nextToken(moveIndex, [filter], [exclude])](#Az.Tokens+nextToken) ⇒ <code>Token</code> &#124; <code>null</code>
+    * [.punctAhead()](#Az.Tokens+punctAhead) ⇒ <code>Token</code> &#124; <code>False</code>
+    * [.prevToken(moveIndex, [filter], [exclude])](#Az.Tokens+prevToken) ⇒ <code>Token</code> &#124; <code>null</code>
+    * [.punctBehind()](#Az.Tokens+punctBehind) ⇒ <code>Token</code> &#124; <code>False</code>
     * [.hasTokensAhead([filter], [exclude])](#Az.Tokens+hasTokensAhead) ⇒ <code>boolean</code>
     * [.hasTokensBehind([filter], [exclude])](#Az.Tokens+hasTokensBehind) ⇒ <code>boolean</code>
 
@@ -73,7 +60,10 @@
 <a name="Az.Tokens+append"></a>
 
 #### tokens.append(text, [config])
-Отправляет ещё один кусок текста на токенизацию. Таким образом вполнедопустимо обрабатывать большие документы частями, многократно вызывая этотметод. При этом токен может начаться в одной части и продолжиться вследующей (а закончиться в ещё одной).
+Отправляет ещё один кусок текста на токенизацию. Таким образом вполне
+допустимо обрабатывать большие документы частями, многократно вызывая этот
+метод. При этом токен может начаться в одной части и продолжиться в
+следующей (а закончиться в ещё одной).
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
 **See**: Tokens  
@@ -85,11 +75,11 @@
 
 <a name="Az.Tokens+done"></a>
 
-#### tokens.done([filter], [exclude]) ⇒ <code>[Array.&lt;Token&gt;](#Token)</code>
+#### tokens.done([filter], [exclude]) ⇒ <code>Array.&lt;Token&gt;</code>
 Завершает токенизацию, возвращая список токенов.
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
-**Returns**: <code>[Array.&lt;Token&gt;](#Token)</code> - Список токенов после фильтрации.  
+**Returns**: <code>Array.&lt;Token&gt;</code> - Список токенов после фильтрации.  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -111,11 +101,12 @@
 
 <a name="Az.Tokens+nextToken"></a>
 
-#### tokens.nextToken(moveIndex, [filter], [exclude]) ⇒ <code>[Token](#Token)</code> &#124; <code>null</code>
+#### tokens.nextToken(moveIndex, [filter], [exclude]) ⇒ <code>Token</code> &#124; <code>null</code>
 Получает следующий токен относительно текущей позиции.
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
-**Returns**: <code>[Token](#Token)</code> &#124; <code>null</code> - Следующий токен или null, если подходящих токенов впереди нет.  
+**Returns**: <code>Token</code> &#124; <code>null</code> - Следующий токен или null, если подходящих токенов
+ впереди нет.  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -125,18 +116,21 @@
 
 <a name="Az.Tokens+punctAhead"></a>
 
-#### tokens.punctAhead() ⇒ <code>[Token](#Token)</code> &#124; <code>False</code>
-Проверяет, является ли следующий (за исключением пробелов) токен знакомпрепинания или нет.
+#### tokens.punctAhead() ⇒ <code>Token</code> &#124; <code>False</code>
+Проверяет, является ли следующий (за исключением пробелов) токен знаком
+препинания или нет.
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
-**Returns**: <code>[Token](#Token)</code> &#124; <code>False</code> - False, если следующий токен не является знаком препинания, либо сам токен в противном случае.  
+**Returns**: <code>Token</code> &#124; <code>False</code> - False, если следующий токен не является знаком
+ препинания, либо сам токен в противном случае.  
 <a name="Az.Tokens+prevToken"></a>
 
-#### tokens.prevToken(moveIndex, [filter], [exclude]) ⇒ <code>[Token](#Token)</code> &#124; <code>null</code>
+#### tokens.prevToken(moveIndex, [filter], [exclude]) ⇒ <code>Token</code> &#124; <code>null</code>
 Получает предыдущий токен относительно текущей позиции.
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
-**Returns**: <code>[Token](#Token)</code> &#124; <code>null</code> - Предыдущий токен или null, если подходящих токенов позади нет.  
+**Returns**: <code>Token</code> &#124; <code>null</code> - Предыдущий токен или null, если подходящих токенов
+ позади нет.  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -146,18 +140,21 @@
 
 <a name="Az.Tokens+punctBehind"></a>
 
-#### tokens.punctBehind() ⇒ <code>[Token](#Token)</code> &#124; <code>False</code>
-Проверяет, является ли предыдущий (за исключением пробелов) токен знакомпрепинания или нет.
+#### tokens.punctBehind() ⇒ <code>Token</code> &#124; <code>False</code>
+Проверяет, является ли предыдущий (за исключением пробелов) токен знаком
+препинания или нет.
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
-**Returns**: <code>[Token](#Token)</code> &#124; <code>False</code> - False, если предыдущий токен не является знаком препинания, либо сам токен в противном случае.  
+**Returns**: <code>Token</code> &#124; <code>False</code> - False, если предыдущий токен не является знаком
+ препинания, либо сам токен в противном случае.  
 <a name="Az.Tokens+hasTokensAhead"></a>
 
 #### tokens.hasTokensAhead([filter], [exclude]) ⇒ <code>boolean</code>
 Проверяет, есть ли впереди текущей позиции токены, удовлетворяющие фильтру.
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
-**Returns**: <code>boolean</code> - True если впереди есть хотя бы один подходящий токен, и False в противном случае.  
+**Returns**: <code>boolean</code> - True если впереди есть хотя бы один подходящий токен,
+ и False в противном случае.  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -170,28 +167,11 @@
 Проверяет, есть ли позади текущей позиции токены, удовлетворяющие фильтру.
 
 **Kind**: instance method of <code>[Tokens](#Az.Tokens)</code>  
-**Returns**: <code>boolean</code> - True если позади есть хотя бы один подходящий токен, и False в противном случае.  
+**Returns**: <code>boolean</code> - True если позади есть хотя бы один подходящий токен,
+ и False в противном случае.  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | [filter] | <code>Array.&lt;String&gt;</code> |  | Список типов токенов, по которым нужно  итерироваться. |
 | [exclude] | <code>boolean</code> | <code>False</code> | Инвертирует фильтр, т.е. учитываются  токены со всеми типами, за исключением перечисленных в filter. |
-
-<a name="Token"></a>
-
-## Token : <code>Object</code>
-Токен, соответствующий некоторой подстроке в представленном на вход тексте.
-
-**Kind**: global typedef  
-**Properties**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| type | <code>string</code> | Тип токена. |
-| subType | <code>string</code> | Подтип токена. |
-| st | <code>number</code> | Индекс первого символа, входящего в токен. |
-| en | <code>number</code> | Индекс последнего символа, входящего в токен. |
-| length | <code>number</code> | Длина токена. |
-| firstUpper | <code>boolean</code> | True, если первый символ токена является заглавной буквой. |
-| allUpper | <code>boolean</code> | True, если все символы в токене являются заглавными буквами. |
 
